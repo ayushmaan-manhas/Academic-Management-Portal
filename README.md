@@ -2,7 +2,6 @@
 
 A website and admin portal for The Study Shack, a tuition academy with several branches. It can be installed on a phone or computer as an app. It is built with MongoDB, Express, React and Node.js, in TypeScript.
 
-
 ## What it does
 
 **For visitors (students and parents)**
