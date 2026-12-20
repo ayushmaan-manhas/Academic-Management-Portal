@@ -1,0 +1,46 @@
+{
+  "id": "/",
+  "name": "The Study Shack",
+  "short_name": "Study Shack",
+  "description": "Tuition classes across our branches, with attendance, study material and fees in one place.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "/start",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e0816",
+  "theme_color": "#0e0816",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Fees",
+      "url": "/student/fees",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Attendance",
+      "url": "/student/attendance",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Study material",
+      "url": "/student/materials",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Find a center",
+      "url": "/centers",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

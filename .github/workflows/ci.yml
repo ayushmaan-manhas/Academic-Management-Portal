@@ -1,0 +1,62 @@
+# Runs on every push and pull request: the same four checks a phase must pass before it
+# is called finished (format, types, lint, tests), and a production build of the website.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch makes the older run pointless, so it is stopped.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Format, types, lint, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      # `npm ci` installs exactly what package-lock.json lists, so a run cannot pass or
+      # fail because a dependency published a new version in the meantime.
+      - name: Install the packages
+        run: npm ci
+
+      - name: Check the formatting
+        run: npm run format:check
+
+      - name: Check the types
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      # The server tests start a temporary MongoDB (mongodb-memory-server), which
+      # downloads a MongoDB binary the first time. Keeping it between runs saves a minute.
+      - name: Keep the test database binary between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: mongodb-binaries-${{ runner.os }}-
+
+      # No .env file and no secrets are needed: the tests bring their own settings.
+      - name: Run the tests
+        run: npm run test
+
+      - name: Build the website
+        run: npm run build -w @study-shack/web

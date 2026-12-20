@@ -1,0 +1,39 @@
+{
+  "name": "the-study-shack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Study Shack: tuition academy platform (website, admin portal, student portal and mobile app).",
+  "workspaces": [
+    "apps/server",
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w @study-shack/server\" \"npm run dev -w @study-shack/web\"",
+    "seed:admin": "npm run seed:admin -w @study-shack/server",
+    "seed:branches": "npm run seed:branches -w @study-shack/server",
+    "seed": "npm run seed -w @study-shack/server",
+    "push:keys": "npm run push:keys -w @study-shack/server",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "overrides": {
+    "engine.io-client": {
+      "ws": "^8.23.1"
+    }
+  }
+}

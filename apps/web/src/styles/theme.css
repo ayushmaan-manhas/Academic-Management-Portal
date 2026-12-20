@@ -1,0 +1,532 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens (PLAN 6.2). Screens use these names (bg-surface-base, text-ink-muted),
+ * never raw hex codes. The colours come from the academy's logo.
+ *
+ * The values in @theme are the dark theme. The light theme overrides the same
+ * variables further down, so every utility class follows the active theme.
+ */
+
+/*
+ * Stand-in fonts. Until a web font arrives, text is drawn in Arial stretched to take
+ * up the same room, so nothing moves when the real font takes over. The numbers come
+ * from measuring each font against Arial; measure again if a font changes.
+ */
+@font-face {
+  font-family: 'Unbounded Fallback';
+  font-weight: 100 500;
+  src: local('Arial'), local('Roboto');
+  size-adjust: 137.78%;
+  ascent-override: 72.22%;
+  descent-override: 17.78%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Unbounded Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Arial'), local('Roboto');
+  size-adjust: 130.27%;
+  ascent-override: 76.38%;
+  descent-override: 18.81%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 100 500;
+  src: local('Arial'), local('Roboto');
+  size-adjust: 106.66%;
+  ascent-override: 90.83%;
+  descent-override: 22.62%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Arial'), local('Roboto');
+  size-adjust: 101.46%;
+  ascent-override: 95.48%;
+  descent-override: 23.77%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  /* Surfaces and text */
+  --color-surface-base: #0e0816;
+  --color-surface-raised: #1b1228;
+  --color-surface-sunken: #150d20;
+  --color-ink: #f6f0fa;
+  --color-ink-muted: #b7a8c6;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-glass: rgb(255 255 255 / 0.06);
+  --color-glass-strong: rgb(27 18 40 / 0.78);
+  --color-scrim: rgb(5 2 10 / 0.62);
+
+  /* The soft glows behind every page (see aurora-backdrop.tsx). */
+  --color-backdrop-violet: rgb(167 123 243 / 0.26);
+  --color-backdrop-plum: rgb(109 63 192 / 0.3);
+  --color-backdrop-leaf: rgb(206 226 134 / 0.07);
+
+  /* Brand: the aurora gradient runs from aurora-from to aurora-to. */
+  --color-brand: #a77bf3;
+  --color-aurora-from: #a77bf3;
+  --color-aurora-to: #d0b8df;
+
+  /* Leaf lime is the call to action. Text on a leaf fill uses on-leaf. */
+  --color-leaf: #cee286;
+  --color-on-leaf: #0e0816;
+  --color-leaf-ink: #cee286;
+  --color-sand: #e0ceb8;
+  /* The second series of a chart, beside the brand violet. The leaf lime itself is too
+     light to tell from the violet for some colour-blind readers; this deeper green and
+     the violet pass the checks on the raised surface in both themes. */
+  --color-chart-leaf: #8aa43c;
+
+  /* Status. Always paired with an icon or text, never colour alone. */
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #60a5fa;
+
+  /* Type: Unbounded for display, Inter for everything else. Sizes are fluid. */
+  --font-display: 'Unbounded Variable', 'Unbounded Fallback', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter Fallback', system-ui, sans-serif;
+  --text-display: clamp(2.125rem, 1.35rem + 3.9vw, 5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(1.625rem, 1.25rem + 1.9vw, 2.75rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.015em;
+  --text-heading: clamp(1.125rem, 1.02rem + 0.6vw, 1.5rem);
+  --text-heading--line-height: 1.25;
+
+  /* Shape */
+  --radius-control: 1rem;
+  --radius-card: 1.5rem;
+
+  /* Depth: layered soft shadows, and coloured glows for hover and focus. */
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.18), 0 10px 30px -12px rgb(0 0 0 / 0.45);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.2), 0 24px 60px -20px rgb(0 0 0 / 0.6);
+  --shadow-glow: 0 0 40px -8px color-mix(in oklab, var(--color-brand) 70%, transparent);
+  --shadow-glow-leaf: 0 0 36px -8px color-mix(in oklab, var(--color-leaf) 75%, transparent);
+
+  /* Motion: easings. Durations are 150, 220 and 300 ms (see motion/tokens.ts). */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+
+  /* Keyframe animations. They move only transform and opacity. */
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-expo) infinite;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  /* A short sideways shake for a form that was just refused. It plays once. */
+  --animate-shake: shake 0.4s ease-in-out 1;
+  /* Content that has just appeared, such as an opened FAQ answer. */
+  --animate-fade-in: fade-in 0.28s var(--ease-out-expo) both;
+  /* A count that just changed: the bell's badge. */
+  --animate-pop: pop 0.3s var(--ease-out-expo) both;
+  /* The moving strip of boards and subjects. Its track holds the list twice, so sliding
+     it left by half its width loops without a jump. */
+  --animate-marquee: marquee 48s linear infinite;
+  /* A word of the Home headline rising into place. Plain CSS, so the headline does
+     not wait for any JavaScript: it is the largest thing on the page (the "LCP"). */
+  --animate-rise: rise 0.9s var(--ease-out-expo) both;
+  /* The same rise without the fade, for the hero's paragraph. That paragraph is the
+     largest thing on the page, and the browser times the page by when it first shows
+     ("LCP"). Starting it visible, only a little low, means it counts from the first frame. */
+  --animate-settle: settle 0.9s var(--ease-out-expo) both;
+  /* The glow that sweeps round the hero's still picture. */
+  --animate-orbit: orbit 28s linear infinite;
+  /* A chart's bar growing up from its baseline. */
+  --animate-grow: grow 0.6s var(--ease-out-expo) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes settle {
+    from {
+      transform: translateY(0.6em);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes pop {
+    0% {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20%,
+    60% {
+      transform: translateX(-6px);
+    }
+    40%,
+    80% {
+      transform: translateX(6px);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes pulse-ring {
+    from {
+      transform: scale(0.85);
+      opacity: 0.7;
+    }
+    to {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate3d(-4%, -3%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(5%, 4%, 0) scale(1.12);
+    }
+  }
+}
+
+/* Light theme: the closest match to the logo. Same token names, new values. */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-surface-base: #fdfdfd;
+  --color-surface-raised: #f3eaf8;
+  --color-surface-sunken: #ece3f2;
+  --color-ink: #140a1c;
+  --color-ink-muted: #5d4d6b;
+  --color-line: rgb(73 36 114 / 0.16);
+  --color-glass: rgb(255 255 255 / 0.68);
+  --color-glass-strong: rgb(253 253 253 / 0.86);
+  --color-scrim: rgb(20 10 28 / 0.42);
+
+  --color-backdrop-violet: rgb(208 184 223 / 0.75);
+  --color-backdrop-plum: rgb(230 220 235 / 0.95);
+  --color-backdrop-leaf: rgb(206 226 134 / 0.26);
+
+  --color-brand: #6d3fc0;
+  --color-aurora-from: #492472;
+  --color-aurora-to: #6d3fc0;
+
+  --color-leaf-ink: #55701a;
+  --color-chart-leaf: #55701a;
+
+  --color-success: #047857;
+  --color-warning: #92400e;
+  --color-danger: #b91c1c;
+  --color-info: #1d4ed8;
+
+  --shadow-soft: 0 1px 2px rgb(73 36 114 / 0.08), 0 10px 30px -14px rgb(73 36 114 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(73 36 114 / 0.1), 0 24px 60px -22px rgb(73 36 114 / 0.38);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: var(--color-surface-base);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-surface-base);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-feature-settings: 'cv11', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Decorative layers may poke past the screen edge; never let them add a sideways scrollbar. */
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-brand) 45%, transparent);
+    color: var(--color-ink);
+  }
+
+  /* One visible focus ring for every control. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role='button'],
+  [role='tab'],
+  [role='option'],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* Page scroll is locked while a modal dialog is open. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+/* Glass surface: translucent fill, blur, and a hairline border. */
+@utility glass {
+  background-color: var(--color-glass);
+  border: 1px solid var(--color-line);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(22px) saturate(1.35);
+}
+
+/* The same, but more opaque, for bars that sit over busy content. */
+@utility glass-strong {
+  background-color: var(--color-glass-strong);
+  border: 1px solid var(--color-line);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+
+@utility bg-aurora {
+  background-image: linear-gradient(120deg, var(--color-aurora-from), var(--color-aurora-to));
+}
+
+@utility text-aurora {
+  background-image: linear-gradient(120deg, var(--color-aurora-from), var(--color-aurora-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* A faint noise texture laid over gradients, so they don't band. */
+@utility noise {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+@layer components {
+  /*
+   * Modal surfaces (Dialog and Drawer) are native <dialog> elements, which give
+   * a focus trap, Escape to close and an inert page for free. These rules animate
+   * them in and out with opacity and transform only.
+   */
+  dialog.modal {
+    opacity: 0;
+    transition:
+      opacity 220ms var(--ease-out-expo),
+      translate 300ms var(--ease-spring),
+      scale 300ms var(--ease-spring),
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+  dialog.modal[open] {
+    opacity: 1;
+  }
+  dialog.modal::backdrop {
+    background-color: var(--color-scrim);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition:
+      opacity 220ms ease-out,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+  dialog.modal[open]::backdrop {
+    opacity: 1;
+  }
+
+  dialog.modal-center {
+    scale: 0.94;
+    translate: 0 12px;
+  }
+  dialog.modal-center[open] {
+    scale: 1;
+    translate: 0 0;
+  }
+  dialog.modal-right {
+    translate: 100% 0;
+  }
+  dialog.modal-right[open] {
+    translate: 0 0;
+  }
+  dialog.modal-bottom {
+    translate: 0 100%;
+  }
+  dialog.modal-bottom[open] {
+    translate: 0 0;
+  }
+  @starting-style {
+    dialog.modal[open],
+    dialog.modal[open]::backdrop {
+      opacity: 0;
+    }
+    dialog.modal-center[open] {
+      scale: 0.94;
+      translate: 0 12px;
+    }
+    dialog.modal-right[open] {
+      translate: 100% 0;
+    }
+    dialog.modal-bottom[open] {
+      translate: 0 100%;
+    }
+  }
+}
+
+/*
+ * Theme switch: a circular reveal from the toggle (View Transitions API).
+ * The default cross-fade is turned off; theme-provider.tsx animates the clip-path.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 0;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+
+/*
+ * Page changes that share an element (a link marked `viewTransition`; see
+ * pages/public/centers-layout.tsx). Each named piece moves and cross-fades with
+ * the same timing as the rest of the motion kit.
+ */
+::view-transition-group(*) {
+  animation-duration: 450ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 300ms;
+}
+:root[data-reduce-motion='true']::view-transition-group(*),
+:root[data-reduce-motion='true']::view-transition-old(*),
+:root[data-reduce-motion='true']::view-transition-new(*) {
+  animation: none !important;
+}
+
+/*
+ * Reduced motion (the device setting or the in-app switch; see motion-preference.tsx).
+ * Keyframe animations stop, and transitions keep only simple fades: transforms
+ * change at once instead of sliding. Loading spinners keep turning.
+ */
+:root[data-reduce-motion='true'] {
+  scroll-behavior: auto !important;
+}
+:root[data-reduce-motion='true'] *:not(.animate-spin),
+:root[data-reduce-motion='true'] *::before,
+:root[data-reduce-motion='true'] *::after {
+  animation: none !important;
+  transition-property: opacity, color, background-color, border-color, display, overlay !important;
+}

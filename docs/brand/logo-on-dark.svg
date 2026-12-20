@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" width="1080" height="288">
+  <title>The Study Shack, for dark backgrounds</title>
+  <rect width="360" height="96" fill="#0E0816"/>
+  <defs>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A77BF3"/>
+      <stop offset="1" stop-color="#D0B8DF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 12) scale(1.15)">
+    <path d="M32 57C26 52.5 16 51.5 7 53.5V41.5C16 39.5 26 40.5 32 45Z" fill="#E0CEB8"/>
+    <path d="M32 57C38 52.5 48 51.5 57 53.5V41.5C48 39.5 38 40.5 32 45Z" fill="#E0CEB8" fill-opacity="0.78"/>
+    <path d="M32 45C25 45 19 41 17.5 34C25 33.5 31 38 32 45Z" fill="#CEE286"/>
+    <path d="M32 45C39 45 45 41 46.5 34C39 33.5 33 38 32 45Z" fill="#CEE286" fill-opacity="0.85"/>
+    <ellipse cx="32" cy="12" rx="6.4" ry="8.6" fill="url(#petal)" fill-opacity="0.92" transform="rotate(0 32 21)"/>
+    <ellipse cx="32" cy="12" rx="6.4" ry="8.6" fill="url(#petal)" fill-opacity="0.92" transform="rotate(72 32 21)"/>
+    <ellipse cx="32" cy="12" rx="6.4" ry="8.6" fill="url(#petal)" fill-opacity="0.92" transform="rotate(144 32 21)"/>
+    <ellipse cx="32" cy="12" rx="6.4" ry="8.6" fill="url(#petal)" fill-opacity="0.92" transform="rotate(216 32 21)"/>
+    <ellipse cx="32" cy="12" rx="6.4" ry="8.6" fill="url(#petal)" fill-opacity="0.92" transform="rotate(288 32 21)"/>
+    <circle cx="32" cy="21" r="3.6" fill="#CEE286"/>
+  </g>
+  <text x="96" y="50" font-family="Unbounded, 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.6" fill="#F6F0FA">The Study Shack</text>
+  <text x="97" y="72" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#B7A8C6">An extra step to a brighter future</text>
+</svg>

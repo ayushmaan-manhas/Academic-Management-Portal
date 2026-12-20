@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="The Study Shack: tuition classes across our branches, with attendance, study material and fees in one place."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Installing the site as an app: its name, icons and colours (public/manifest.webmanifest). -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Study Shack" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- The colour of the phone's status bar. The script below sets it for the light theme. -->
+    <meta name="theme-color" content="#0e0816" />
+    <title>The Study Shack</title>
+    <script>
+      // Runs before the page paints, so it never flashes the wrong theme.
+      // Keep the storage keys and the two colours in step with theme-provider.tsx and
+      // motion-preference.tsx.
+      (function () {
+        var root = document.documentElement;
+        try {
+          var theme = localStorage.getItem('study-shack:theme');
+          if (theme !== 'dark' && theme !== 'light') {
+            theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          root.dataset.theme = theme;
+          if (theme === 'light') {
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fdfdfd');
+          }
+          var reduce =
+            localStorage.getItem('study-shack:reduce-motion') === 'true' ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches;
+          root.dataset.reduceMotion = String(reduce);
+        } catch (error) {
+          root.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+    <script>
+      // A branch page cannot show the branch's name until it has the branch. Ask for it
+      // now, while the app's code is still downloading, so the two arrive together.
+      // features/branches/early-branch.ts picks the answer up.
+      (function () {
+        var match = /^\/centers\/([a-z0-9-]+)\/?$/.exec(location.pathname);
+        if (!match) return;
+        window.__earlyBranch = {
+          slug: match[1],
+          answer: fetch('/api/v1/branches/' + match[1], {
+            headers: { Accept: 'application/json' },
+            credentials: 'same-origin',
+          })
+            .then(function (response) {
+              return response.ok ? response.json() : null;
+            })
+            .then(function (body) {
+              // Kept here too, so the app can read it without waiting.
+              if (window.__earlyBranch) window.__earlyBranch.body = body;
+              return body;
+            })
+            .catch(function () {
+              return null;
+            }),
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
